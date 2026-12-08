@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LabTrack | Smart Equipment Management</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Professional Lab Equipment Tracker for universities and colleges. Manage inventory, borrows, and maintenance efficiently.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <a href="index.html" class="nav-brand">
+            <i class="fas fa-microscope"></i>
+            <span>LabTrack</span>
+        </a>
+        <ul class="nav-menu">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button></li>
+            <li id="authContainer" style="display: flex; gap: 1rem; align-items: center;">
+                <!-- Auth UI injected by JS -->
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <h1 class="hero-title">Smart Equipment Management for Modern Labs.</h1>
+        <p class="hero-subtitle">Streamline your laboratory operations. Track inventory, manage student borrowing requests, and monitor maintenance schedules all in one intuitive platform.</p>
+        
+        <div style="margin-bottom: 2rem; max-width: 400px; width: 100%; text-align: left;">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--text-main);">Select your College</label>
+            <select id="publicCollegeSelect" style="width: 100%; padding: 0.875rem; border-radius: var(--border-radius-sm); border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-main); font-size: 1rem; outline: none; transition: var(--transition);">
+                <option value="">-- Choose a College --</option>
+                <!-- Dynamically populated by JS -->
+            </select>
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+            <button class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2rem;" onclick="viewPublicEquipment()">
+                <i class="fas fa-list-check"></i> View Equipment
+            </button>
+            <a href="login.html" class="btn btn-secondary" style="font-size: 1.1rem; padding: 1rem 2rem;">
+                Admin Portal
+            </a>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section class="features-grid">
+        <div class="feature-card">
+            <i class="fas fa-box-open"></i>
+            <h3>Inventory Tracking</h3>
+            <p class="mt-4">Real-time visibility into all your lab assets, categorized by type, location, and current condition.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-user-graduate"></i>
+            <h3>Borrowing System</h3>
+            <p class="mt-4">Students can view available equipment, while admins can seamlessly approve and track expected returns.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-screwdriver-wrench"></i>
+            <h3>Service Logs</h3>
+            <p class="mt-4">Keep your equipment in peak condition with automated maintenance tracking and cost estimation.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="text-align: center; padding: 2rem; border-top: 1px solid var(--border-color); color: var(--text-muted); margin-top: 2rem;">
+        <p>&copy; 2026 LabTrack Systems. Designed for Colleges & Universities.</p>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>

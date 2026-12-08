@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LabTrack | Dashboard</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Professional Lab Equipment Tracker for universities and colleges. Manage inventory, borrows, and maintenance efficiently.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <a href="index.html" class="nav-brand">
+            <i class="fas fa-microscope"></i>
+            <span>LabTrack</span>
+        </a>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="dashboard.html" class="active">Dashboard</a></li>
+            <li><button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button></li>
+            <li id="authContainer" style="display: flex; gap: 1rem; align-items: center;">
+                <!-- Auth UI injected by JS -->
+            </li>
+        </ul>
+    </nav>
+
+    <div class="app-container">
+        <div class="dashboard-header">
+            <div>
+                <h1 id="view-title" style="font-size: 2rem; margin-bottom: 0.5rem;">Dashboard</h1>
+                <p id="view-subtitle" style="color: var(--text-muted);">Lab management at a glance</p>
+            </div>
+        </div>
+        
+        <!-- App Sub-Navigation -->
+        <div class="sub-nav">
+            <button class="sub-nav-btn active" data-view="dashboard" onclick="App.renderView('dashboard')">Overview</button>
+            <button class="sub-nav-btn" data-view="equipment" onclick="App.renderView('equipment')">Equipment List</button>
+            <button class="sub-nav-btn admin-only" data-view="add-equipment" onclick="App.renderView('add-equipment')">Manage Inventory</button>
+            <button class="sub-nav-btn admin-only" data-view="borrow" onclick="App.renderView('borrow')">Borrow / Return</button>
+            <button class="sub-nav-btn admin-only" data-view="maintenance" onclick="App.renderView('maintenance')">Service Logs</button>
+            <button class="sub-nav-btn admin-only" data-view="reports" onclick="App.renderView('reports')">Analytics</button>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content" style="margin: 0; padding: 0; max-width: 100%;">
+            <!-- Dashboard View -->
+            <section id="dashboard-view" class="view-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(37, 99, 235, 0.1); color: var(--primary-color);"><i class="fas fa-microscope"></i></div>
+                        <div class="stat-info">
+                            <h3>Total Units</h3>
+                            <div class="stat-value" id="totalCount">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(34, 197, 94, 0.1); color: var(--success-color);"><i class="fas fa-check-circle"></i></div>
+                        <div class="stat-info">
+                            <h3>Available</h3>
+                            <div class="stat-value" id="availableCount">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(245, 158, 11, 0.1); color: var(--warning-color);"><i class="fas fa-clock"></i></div>
+                        <div class="stat-info">
+                            <h3>Borrowed</h3>
+                            <div class="stat-value" id="borrowedCount">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(239, 68, 68, 0.1); color: var(--danger-color);"><i class="fas fa-wrench"></i></div>
+                        <div class="stat-info">
+                            <h3>Maintenance</h3>
+                            <div class="stat-value" id="maintenanceCount">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <h2 style="margin-bottom: 1.5rem; font-size: 1.1rem;">Recent Activity</h2>
+                    <div id="recentActivity" class="activity-list">
+                        <!-- Activity items injected by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Equipment List View -->
+            <section id="equipment-view" class="view-section">
+                <div class="table-container">
+                    <div class="table-header">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="equipmentSearch" placeholder="Search equipment...">
+                        </div>
+                        <div class="filters">
+                            <select id="categoryFilter" class="btn btn-secondary">
+                                <option value="All">All Categories</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Biology">Biology</option>
+                                <option value="Mechanical">Mechanical</option>
+                                <option value="Chemical">Chemical</option>
+                            </select>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Qty</th>
+                                <th>Status</th>
+                                <th>Location</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="equipmentTableBody">
+                            <!-- Data injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Add/Edit Equipment View -->
+            <section id="add-equipment-view" class="view-section">
+                <div class="form-container">
+                    <h2 id="formTitle" style="margin-bottom: 2rem;">Add New Equipment</h2>
+                    <form id="equipmentForm" onsubmit="App.saveEquipmentForm(event)">
+                        <div class="form-grid">
+                            <div class="form-group" id="eqNameGroup">
+                                <label>Equipment Name</label>
+                                <input type="text" id="eqName" placeholder="e.g. Laser Meter">
+                                <span class="error-message">Equipment name is required</span>
+                            </div>
+                            <div class="form-group">
+                                <label>Category</label>
+                                <select id="eqCategory">
+                                    <option value="Electronics">Electronics</option>
+                                    <option value="Biology">Biology</option>
+                                    <option value="Mechanical">Mechanical</option>
+                                    <option value="Chemical">Chemical</option>
+                                </select>
+                            </div>
+                            <div class="form-group" id="eqSerialGroup">
+                                <label>Serial Number</label>
+                                <input type="text" id="eqSerial" placeholder="e.g. SN-99812">
+                                <span class="error-message">Serial number is required</span>
+                            </div>
+                            <div class="form-group" id="eqQuantityGroup">
+                                <label>Quantity</label>
+                                <input type="number" id="eqQuantity" min="1">
+                                <span class="error-message">Enter a valid quantity</span>
+                            </div>
+                            <div class="form-group">
+                                <label>Condition</label>
+                                <input type="text" id="eqCondition" placeholder="e.g. Working / New / Recalibrated">
+                            </div>
+                            <div class="form-group" id="eqLocationGroup">
+                                <label>Location (Lab No.)</label>
+                                <input type="text" id="eqLocation" placeholder="e.g. Lab B-202">
+                                <span class="error-message">Location is required</span>
+                            </div>
+                            <div class="form-group" id="eqDateGroup">
+                                <label>Purchase Date</label>
+                                <input type="date" id="eqDate">
+                                <span class="error-message">Select a valid date</span>
+                            </div>
+                        </div>
+                        <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                            <button type="submit" class="btn btn-primary">Save Equipment</button>
+                            <button type="button" class="btn btn-secondary" onclick="App.renderView('equipment')">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Borrow & Return View -->
+            <section id="borrow-view" class="view-section">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>Borrowing Requests</h2>
+                        <button class="btn btn-primary" onclick="App.renderView('add-borrow')">Add New Request</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Roll Number</th>
+                                <th>Equipment</th>
+                                <th>Borrow Date</th>
+                                <th>Expected Return</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="borrowTableBody">
+                            <!-- Data injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Add Borrow Request View -->
+            <section id="add-borrow-view" class="view-section">
+                <div class="form-container">
+                    <h2 style="margin-bottom: 2rem;">Create Borrow Request</h2>
+                    <form id="borrowForm" onsubmit="App.saveBorrowForm(event)">
+                        <div class="form-grid">
+                            <div class="form-group" id="brStudentGroup">
+                                <label>Student Name</label>
+                                <input type="text" id="brStudent" placeholder="Full Name">
+                                <span class="error-message">Student name is required</span>
+                            </div>
+                            <div class="form-group" id="brRollNumberGroup">
+                                <label>Roll Number</label>
+                                <input type="text" id="brRollNumber" placeholder="e.g. 101">
+                                <span class="error-message">Roll number is required</span>
+                            </div>
+                            <div class="form-group" id="brEquipmentGroup">
+                                <label>Equipment Name</label>
+                                <select id="brEquipment">
+                                    <!-- Options injected by JS -->
+                                </select>
+                                <span class="error-message">Please select equipment</span>
+                            </div>
+                            <div class="form-group" id="brDateGroup">
+                                <label>Borrow Date</label>
+                                <input type="date" id="brDate">
+                                <span class="error-message">Select a valid date</span>
+                            </div>
+                            <div class="form-group" id="brReturnGroup">
+                                <label>Expected Return Date</label>
+                                <input type="date" id="brReturn">
+                                <span class="error-message">Select a return date</span>
+                            </div>
+                        </div>
+                        <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                            <button type="submit" class="btn btn-primary">Submit Request</button>
+                            <button type="button" class="btn btn-secondary" onclick="App.renderView('borrow')">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+            
+            <section id="maintenance-view" class="view-section">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>Maintenance Inventory</h2>
+                        <button class="btn btn-primary" onclick="App.renderView('add-maintenance')">Report Issue</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Equipment</th>
+                                <th>Issue</th>
+                                <th>Reported</th>
+                                <th>Technician</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="maintenanceTableBody">
+                            <!-- Data injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Add Maintenance View -->
+            <section id="add-maintenance-view" class="view-section">
+                <div class="form-container">
+                    <h2 style="margin-bottom: 2rem;">Report Maintenance Issue</h2>
+                    <form id="maintenanceForm" onsubmit="App.saveMaintenanceForm(event)">
+                        <div class="form-grid">
+                            <div class="form-group" id="mlEquipmentGroup">
+                                <label>Equipment Name</label>
+                                <select id="mlEquipment">
+                                    <!-- Options injected by JS -->
+                                </select>
+                                <span class="error-message">Select equipment to repair</span>
+                            </div>
+                            <div class="form-group" id="mlIssueGroup">
+                                <label>Issue Description</label>
+                                <textarea id="mlIssue" rows="3" placeholder="Describe the problem..."></textarea>
+                                <span class="error-message">Issue description is required</span>
+                            </div>
+                            <div class="form-group" id="mlTechnicianGroup">
+                                <label>Assigned Technician</label>
+                                <input type="text" id="mlTechnician" placeholder="Technician Name">
+                                <span class="error-message">Technician name is required</span>
+                            </div>
+                            <div class="form-group" id="mlDateGroup">
+                                <label>Reported Date</label>
+                                <input type="date" id="mlDate">
+                                <span class="error-message">Select a valid date</span>
+                            </div>
+                            <div class="form-group" id="mlCostGroup">
+                                <label>Estimated Cost (₹)</label>
+                                <input type="number" id="mlCost" placeholder="e.g. 150" min="0">
+                                <span class="error-message">Enter a valid cost</span>
+                            </div>
+                        </div>
+                        <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                            <button type="submit" class="btn btn-primary">Report Issue</button>
+                            <button type="button" class="btn btn-secondary" onclick="App.renderView('maintenance')">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Reports View -->
+            <section id="reports-view" class="view-section">
+                <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));">
+                    <div class="table-container">
+                        <h2 style="margin-bottom: 2rem;">Equipment Status Distribution</h2>
+                        <div style="height: 300px;">
+                            <canvas id="usageChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <h2 style="margin-bottom: 2rem;">Monthly Usage Trends</h2>
+                        <div style="height: 300px;">
+                            <canvas id="usageChartBar"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-container" style="margin-top: 1.5rem;">
+                    <h2 style="margin-bottom: 1.5rem;">Usage Summary</h2>
+                    <div class="stats-grid" style="margin-bottom: 0;">
+                        <div>
+                            <p style="color: var(--text-muted); font-size: 0.875rem;">Most Borrowed</p>
+                            <p style="font-weight: 700; font-size: 1.25rem;">Digital Oscilloscope</p>
+                        </div>
+                        <div>
+                            <p style="color: var(--text-muted); font-size: 0.875rem;">Est. Maintenance Cost</p>
+                            <p style="font-weight: 700; font-size: 1.25rem; color: var(--danger-color);">₹<span id="totalMaintCost">0.00</span></p>
+                        </div>
+                        <div>
+                            <p style="color: var(--text-muted); font-size: 0.875rem;">Overdue Items</p>
+                            <p style="font-weight: 700; font-size: 1.25rem; color: var(--warning-color);">2</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
